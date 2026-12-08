@@ -16,3 +16,4 @@ runs/
 # Generated renders
 /render_*_xpu.png
 /render_xpu.png
+/render_orbit_xpu.gif

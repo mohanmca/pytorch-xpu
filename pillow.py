@@ -12,10 +12,10 @@ def scene_sdf(pts: torch.Tensor) -> torch.Tensor:
     sa = torch.sin(torch.tensor(angle, device=pts.device, dtype=pts.dtype))
     xr = ca * x - sa * y
     yr = sa * x + ca * y
-    q_r = torch.sqrt(xr * xr + z * z + 1e-8) - 1.05
-    torus = torch.sqrt(q_r * q_r + yr * yr + 1e-8) - 0.32
+    q_r = torch.sqrt(xr * xr + z * z + 1e-8) - 1.26
+    torus = torch.sqrt(q_r * q_r + yr * yr + 1e-8) - 0.384
 
-    sphere = torch.sqrt((x - 0.45) ** 2 + (y + 0.08) ** 2 + (z - 0.35) ** 2 + 1e-8) - 0.48
+    sphere = torch.sqrt((x - 0.45) ** 2 + (y + 0.08) ** 2 + (z - 0.35) ** 2 + 1e-8) - 0.576
     ripple = 0.015 * torch.sin(x * 14.0) * torch.cos(y * 14.0) * torch.sin(z * 14.0)
     return torch.minimum(torus, sphere) + ripple
 
@@ -125,8 +125,12 @@ def render_single_view(
     return torch.clamp(out, 0.0, 1.0)
 
 
+def camera_target(device: torch.device) -> torch.Tensor:
+    return torch.tensor([0.1, -0.02, 0.05], device=device, dtype=torch.float32)
+
+
 def render_2x2_grid(device: torch.device, tile_w: int = 480, tile_h: int = 360, steps: int = 80):
-    target = torch.tensor([0.1, -0.02, 0.05], device=device, dtype=torch.float32)
+    target = camera_target(device)
 
     # 4 distinct angles: Top-Left (front-high), Top-Right (right-side),
     # Bottom-Left (front-low), Bottom-Right (angled left-high)
