@@ -1,0 +1,18 @@
+# Python virtual environments and caches
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# PyTorch training outputs
+checkpoints/
+runs/
+*.pt
+*.pth
+*.ckpt
+
+# Generated renders
+/render_*_xpu.png
+/render_xpu.png
